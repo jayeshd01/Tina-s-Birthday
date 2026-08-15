@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Pratiksha 💗</title>
+  <meta name="description" content="A personal birthday surprise made with love, memories and a little bit of madness — just for Pratiksha." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--           LOADING SCREEN              -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-petals">
+        <span>🌸</span><span>✨</span><span>💗</span><span>🌸</span><span>✨</span>
+      </div>
+      <p class="loader-text">Preparing something beautiful for you…</p>
+      <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--           MUSIC BUTTON                -->
+  <!-- ══════════════════════════════════════ -->
+  <button id="musicBtn" class="music-btn" aria-label="Toggle background music" title="Toggle Music">
+    <span class="music-icon music-icon--play">♪</span>
+    <span class="music-icon music-icon--pause hidden">⏸</span>
+    <span class="music-bars">
+      <span></span><span></span><span></span><span></span>
+    </span>
+  </button>
+  <!-- 🎵 REPLACE THIS with your own audio file path -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="music/birthday-song.mp3" type="audio/mpeg" />
+    <!-- Fallback: add an .ogg version if desired -->
+  </audio>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--  PAGE 1 — WELCOME, BEAUTIFUL LADY     -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="page1" class="page page--welcome active-page">
+
+    <!-- Animated gradient orbs -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <!-- Floating petals canvas -->
+    <canvas id="petalsCanvas1" class="petals-canvas"></canvas>
+
+    <!-- Floating stars layer -->
+    <div class="stars-layer" id="starsLayer1"></div>
+
+    <div class="welcome-content">
+      <div class="sparkle-group" id="sparkleGroup">
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">✦</span>
+        <span class="sparkle s3">✦</span>
+        <span class="sparkle s4">✦</span>
+        <span class="sparkle s5">✦</span>
+        <span class="sparkle s6">✦</span>
+      </div>
+
+      <p class="welcome-tagline reveal-text" data-delay="0.2">Welcome to the world of a beautiful lady…</p>
+      <h1 class="welcome-title reveal-text" data-delay="0.6">
+        A little surprise,<br />
+        <em>made especially for you,</em><br />
+        <span class="name-highlight">Pratiksha.</span>
+      </h1>
+      <p class="welcome-sub reveal-text" data-delay="1.1">
+        "Because some people deserve more than just a birthday wish…<br />
+        they deserve a <em>whole beautiful journey.</em>"
+      </p>
+
+      <button id="startBtn" class="btn btn--primary reveal-text" data-delay="1.6" aria-label="Start the journey">
+        <span class="btn-text">START THE INTERESTING WAY</span>
+        <span class="btn-icon">✨</span>
+        <span class="btn-glow"></span>
+      </button>
+    </div>
+
+    <!-- Floating hearts -->
+    <div class="floating-hearts" id="floatingHearts1"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--  PAGE 2 — BIRTHDAY CELEBRATION        -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="page2" class="page page--birthday">
+
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+    <canvas id="petalsCanvas2" class="petals-canvas"></canvas>
+    <div class="stars-layer" id="starsLayer2"></div>
+    <div class="orb orb4"></div>
+    <div class="orb orb5"></div>
+
+    <div class="birthday-content">
+
+      <p class="bday-label reveal-on-enter">✨ &nbsp; HAPPY BIRTHDAY &nbsp; ✨</p>
+      <h1 class="bday-name reveal-on-enter">PRATIKSHA <span class="heart-pink">💗</span></h1>
+
+      <!-- Photo frame -->
+      <div class="photo-frame-wrap reveal-on-enter">
+        <div class="photo-orbit">
+          <span class="orbit-el o1">🌸</span>
+          <span class="orbit-el o2">💗</span>
+          <span class="orbit-el o3">✨</span>
+          <span class="orbit-el o4">🌷</span>
+          <span class="orbit-el o5">💫</span>
+          <span class="orbit-el o6">🌸</span>
+        </div>
+        <div class="photo-frame">
+          <!-- 📷 REPLACE THIS with Pratiksha's photo -->
+          <img src="photos/SmartSelect_20260815_134840_Instagram.jpg" alt="Pratiksha" />
+            <span class="placeholder-icon">📷</span>
+            <p>Add Pratiksha's Photo Here</p>
+            <small>Replace with: &lt;img src="photos/pratiksha-main.jpg" alt="Pratiksha" /&gt;</small>
+          </div>
+          <div class="photo-glow"></div>
+        </div>
+        <div class="photo-particles" id="photoParticles"></div>
+      </div>
+
+      <!-- Birthday cake -->
+      <div class="cake-wrap reveal-on-enter">
+        <div class="cake" id="birthdayCake">
+          <div class="cake-candles">
+            <div class="candle c1"><div class="flame"><div class="flame-inner"></div></div></div>
+            <div class="candle c2"><div class="flame"><div class="flame-inner"></div></div></div>
+            <div class="candle c3"><div class="flame"><div class="flame-inner"></div></div></div>
+            <div class="candle c4"><div class="flame"><div class="flame-inner"></div></div></div>
+            <div class="candle c5"><div class="flame"><div class="flame-inner"></div></div></div>
+          </div>
+          <div class="cake-top">
+            <div class="cake-deco">
+              <span>🌸</span><span>🎀</span><span>🌸</span>
+            </div>
+            <div class="cake-top-surface"></div>
+          </div>
+          <div class="cake-middle">
+            <div class="cake-stripe"></div>
+            <div class="cake-flowers">🌷 &nbsp; 🌸 &nbsp; 🌷</div>
+          </div>
+          <div class="cake-bottom">
+            <div class="cake-base-deco">✦ &nbsp; ✦ &nbsp; ✦</div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+        <p class="cake-tip">✨ Click the candles to make a wish ✨</p>
+        <p class="cake-tip">Scroll up tina mam 👇</p>
+      </div>
+
+      <!-- Messages -->
+      <div class="bday-messages">
+        <div class="bday-card glass-card reveal-on-enter">
+          <p>
+            "Happy Birthday to one of the most beautiful souls I know.<br />
+            May your smile always stay this beautiful, your heart always stay this pure,
+            and your life always be filled with <em>moments worth remembering.</em>"
+          </p>
+        </div>
+
+        <div class="bday-card glass-card reveal-on-enter">
+
+      <button class="btn btn--secondary reveal-on-enter" id="toPage3Btn" aria-label="Go to memories page">
+        <span class="btn-text">MOVE TO BEAUTIFUL WAY</span>
+        <span class="btn-icon">🌷</span>
+        <span class="btn-glow"></span>
+      </button>
+
+    </div>
+
+    <div class="floating-hearts" id="floatingHearts2"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--  PAGE 3 — OUR BEAUTIFUL MEMORIES      -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="page3" class="page page--memories">
+
+    <canvas id="petalsCanvas3" class="petals-canvas"></canvas>
+    <div class="orb orb6"></div>
+    <div class="orb orb7"></div>
+
+    <div class="memories-header reveal-on-enter">
+      <h2 class="section-title">A Few Beautiful Moments…</h2>
+      <p class="section-sub">
+        "Because memories become more beautiful when they are shared with someone great."
+      </p>
+      <div><p>Kisiki nazar na lage aur hamesha khush rahe 😇</p></div>
+    </div>
+
+    <div class="memory-timeline">
+
+      <!-- Memory 1 -->
+      <div class="memory-item" data-side="left">
+        <div class="memory-photo-wrap">
+          <div class="memory-photo-frame">
+            <!-- 📷 REPLACE: photos/memory-01.jpg -->
+            <img src="photos/Screenshot_20260815_133705_Instagram.jpg" alt="Pratiksha" />
+              <span class="placeholder-icon"></span>
+            
+            </div>
+          </div>
+          <div class="memory-hearts"></div>
+        </div>
+
+
+      <!-- Memory 2 -->
+      <div class="memory-item" data-side="right">
+        <div class="memory-photo-wrap">
+          <div class="memory-photo-frame">
+            <!-- 📷 REPLACE: photos/memory-02.jpg -->
+            <img src="photos/SmartSelect_20260815_135122_Instagram.jpg" alt="Pratiksha" />
+              <span class="placeholder-icon"></span>
+            </div>
+          </div>
+          <div class="memory-hearts"></div>
+        </div>
+
+
+      <!-- Memory 3 -->
+      <div class="memory-item" data-side="left">
+        <div class="memory-photo-wrap">
+          <div class="memory-photo-frame">
+            <!-- 📷 REPLACE: photos/memory-03.jpg -->
+            <img src="photos/20260314_201006.jpg" alt="Pratiksha" />
+              <span class="placeholder-icon"></span>
+            </div>
+          </div>
+          <div class="memory-hearts"></div>
+        </div>
+
+
+      <!-- Memory 4 -->
+      <div class="memory-item" data-side="right">
+        <div class="memory-photo-wrap">
+          <div class="memory-photo-frame">
+            <!-- 📷 REPLACE: photos/memory-04.jpg -->
+            <img src="photos/SmartSelect_20260815_134840_Instagram.jpg" alt="Pratiksha" />
+              <span class="placeholder-icon"></span>
+
+            </div>
+          </div>
+          <div class="memory-hearts"></div>
+        </div>
+
+
+      <!-- Memory 5-->
+      <div class="memory-item" data-side="left">
+        <div class="memory-photo-wrap">
+          <div class="memory-photo-frame">
+            <!-- 📷 REPLACE: photos/memory-07.jpg -->
+            <img src="photos/Screenshot 2026-08-15 232228.png".jpg" alt="Pratiksha" />
+              <span class="placeholder-icon"></span>
+            </div>
+          </div>
+          <div class="memory-hearts"></div>
+        </div>
+
+
+      <!-- Memory 6 -->
+      <div class="memory-item" data-side="right">
+        <div class="memory-photo-wrap">
+          <div class="memory-photo-frame">
+            <!-- 📷 REPLACE: photos/memory-08.jpg -->
+            <img src="photos/Screenshot 2026-08-15 232117.png".jpg" alt="Pratiksha" />
+              <span class="placeholder-icon"></span>
+            </div>
+          </div>
+          <div class="memory-hearts"></div>
+        </div>
+        <div class="memory-caption">
+          <p>"Never stop chasing the dreams that make your eyes sparkle."</p>
+        </div>
+      </div>
+
+      <!-- Timeline line -->
+      <div class="timeline-line"></div>
+    </div>
+
+    <div class="memories-end" id="memoriesEnd">
+      <div class="petal-burst"></div>
+      <button class="btn btn--gold" id="toPage4Btn" aria-label="Continue to our story">
+        <span class="btn-text">HAPPY JOURNEY</span>
+        <span class="btn-icon">✨</span>
+        <span class="btn-glow"></span>
+      </button>
+    </div>
+
+    <div class="floating-hearts" id="floatingHearts3"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--  PAGE 4 — OUR STORY                   -->
+  <!-- ══════════════════════════════════════ -->
+  <section id="page4" class="page page--story">
+
+    <canvas id="petalsCanvas4" class="petals-canvas"></canvas>
+    <div class="orb orb8"></div>
+    <div class="orb orb9"></div>
+
+    <div class="story-header reveal-on-enter">
+      <h2 class="section-title">And Then There Were These Moments…</h2>
+      <p class="section-sub">"The little memories that made our journey special."</p>
+    </div>
+
+    <!-- DANCE GROUP -->
+    <div class="story-card glass-card reveal-on-enter" id="storyDance">
+      <div class="story-card-emoji">💃</div>
+      <div class="story-card-body">
+        <h3 class="story-card-title">Dance Group</h3>
+        <p class="story-card-text">
+          "From dance practices to random laughs, tired faces, crazy energy and those moments when we forgot everything and just enjoyed being ourselves — those days became some of the happiest memories."
+        </p>
+        <div class="story-photo-row">
+          <!-- 📷 Add dance group photos here -->
+          <img src="photos/IMG_20260314_191609.jpg" alt="Pratiksha" />
+        </div>
+        <blockquote class="story-quote">
+          "Some friendships are built not through long conversations,<br />but through shared moments, laughter and countless memories."
+        </blockquote>
+      </div>
+    </div>
+
+
+    <!-- DANCE PRACTICE -->
+    <div class="story-card glass-card reveal-on-enter" id="storyPractice">
+      <div class="story-card-emoji">💃✨</div>
+      <div class="story-card-body">
+        <h3 class="story-card-title">Dance Practice</h3>
+        <p class="story-card-text">
+          "Those dance practice days had their own kind of magic — music playing, everyone practicing, mistakes turning into laughter and somehow making every tiring moment fun."
+        </p>
+        <div class="story-photo-row">
+          <img src="photos/IMG_20260307_154947.jpg" alt="Pratiksha" />
+        </div>
+        <blockquote class="story-quote">
+          "The best memories are often hidden inside the moments<br />we never thought were important."
+        </blockquote>
+      </div>
+    </div>
+
+    <!-- SPLASH 2K26 -->
+    <div class="story-card glass-card story-card--splash reveal-on-enter" id="storySplash">
+      <canvas id="splashConfetti" class="splash-confetti-canvas"></canvas>
+      <div class="story-card-emoji">🌊🎉</div>
+      <div class="story-card-body">
+        <h3 class="story-card-title splash-title">SPLASH 2K26</h3>
+        <div class="splash-badge">⚡ UNFORGETTABLE ⚡</div>
+        <p class="story-card-text">
+          "And then came SPLASH 2K26 — one of those days where we simply lived in the moment. The masti, laughter, chaos, pictures and all those little memories made it unforgettable."
+        </p>
+        <div class="story-photo-row">
+          <img src="photos/20260314_203546.jpg" alt="Pratiksha" />
+        </div>
+        <blockquote class="story-quote">
+          "One day we'll look back at these moments and realize…<br />we were living some of the best days of our lives."
+        </blockquote>
+      </div>
+    </div>
+
+    <!-- ALL THOSE LITTLE MOMENTS -->
+    <div class="story-card glass-card reveal-on-enter" id="storyLittle">
+      <div class="story-card-emoji">🌸</div>
+      <div class="story-card-body">
+        <h3 class="story-card-title">All Those Little Moments</h3>
+        <p class="story-card-text">
+          "Maybe we don't realize it while living them, but these little moments slowly become the stories we remember the most."
+        </p>
+        <p class="story-card-text emotional-text">
+          "Thank you for being a beautiful part of so many of those memories."
+        </p>
+      </div>
+    </div>
+
+    <!-- FOR PATIENCE button -->
+    <div class="patience-wrap reveal-on-enter">
+      <p class="patience-intro">And now… one last thing, just for you. 🤍</p>
+      <button class="btn btn--patience" id="patienceBtn" aria-label="Open final message">
+        <span class="btn-text">FOR PATIENCE</span>
+        <span class="btn-icon">🤍</span>
+        <span class="btn-glow"></span>
+      </button>
+    </div>
+
+    <div class="floating-hearts" id="floatingHearts4"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!--  FINAL MESSAGE OVERLAY                -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="finalOverlay" class="final-overlay">
+    <canvas id="finalPetals" class="petals-canvas"></canvas>
+    <div class="final-particles" id="finalParticles"></div>
+
+    <!-- Envelope animation -->
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="envelope-heart">💗</div>
+        </div>
+      </div>
+      <p class="envelope-tip">Opening…</p>
+    </div>
+
+    <!-- Final message card -->
+    <div class="final-card" id="finalCard">
+      <div class="final-card-inner">
+        <div class="final-sparkles">
+          <span>✦</span><span>✨</span><span>✦</span><span>✨</span><span>✦</span>
+        </div>
+
+        <p class="final-eyebrow">ONE LAST THING…</p>
+        <h2 class="final-heading">Happy Birthday,<br /><span>Pratiksha!</span> 💗🎂</h2>
+
+        <div class="final-divider">🌸 &nbsp; ✦ &nbsp; 🌸</div>
+
+        <p class="final-message">
+          "I hope this new chapter of your life brings you closer to everything you've ever dreamed of. May you always have the courage to chase your dreams, the strength to overcome difficult days, and the people around you who genuinely make you happy."
+        </p>
+
+        <p class="final-message">
+          "Keep smiling. Keep dancing. Keep growing. Keep being the beautiful person you are."
+        </p>
+
+        <div class="final-divider small">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+        <p class="final-message italic">
+          "And whenever life feels difficult, remember — you are capable of much more than you think."
+        </p>
+
+        <div class="final-divider small">🌸 &nbsp; 🌸</div>
+
+        <p class="final-message highlight">
+          "Here's to more laughter, more adventures, more crazy memories, more dance moments, more celebrations and many more beautiful chapters ahead. ✨"
+        </p>
+
+        <p class="final-signature">Happy Birthday, Beautiful Lady. 🌷</p>
+        <p class="final-sub-signature">"May your journey always be as beautiful as your heart."</p>
+
+        <button class="btn btn--ending" id="endingBtn" aria-label="See the ending">
+          <span class="btn-text">Continue</span>
+          <span class="btn-icon">🌸</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cinematic ending -->
+    <div class="cinematic-ending" id="cinematicEnding">
+      <canvas id="endingCanvas" class="petals-canvas full-ending"></canvas>
+      <div class="ending-stars" id="endingStars"></div>
+      <div class="ending-hearts" id="endingHearts"></div>
+
+      <div class="ending-text-wrap">
+        <div class="ending-name" id="endingName"> Once Again Happy Birthday, Pratiksha</div>
+        <div class="ending-line2">Or maybe just the beginning of many more memories. ✨🫶</div>
+        <div class="ending-line3">Made with lots of love, memories &amp; a little bit of madness. 🤍</div>
+        <div class="ending-line2">Take care miss Patience 😉</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
